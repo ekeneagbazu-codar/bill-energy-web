@@ -26,7 +26,7 @@ function Login() {
 
     try {
       //Calling the real login endpoint
-      const data = await api.post("/v1/auths/login", {
+      const data = await api.post("/auths/login", {
         email,
         password,
       });

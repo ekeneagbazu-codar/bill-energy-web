@@ -72,7 +72,7 @@ const Dashboard = () => {
     const fetchStats = async () => {
       try {
         setLoadingStats(true);
-        const res = await api.get("/v1/Dashboard/stats");
+        const res = await api.get("/Dashboard/stats");
         console.log("Dashboard stats response:", res);
         setStats(res?.data || res);
       } catch (err) {
@@ -89,7 +89,7 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchPendingApprovals = async () => {
       try {
-        const data = await api.get("/v1/Expense/pending-approvals");
+        const data = await api.get("/Expense/pending-approvals");
         console.log("Pending approvals API response:", data);
 
         const items = Array.isArray(data)
@@ -108,7 +108,7 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchActivityData = async () => {
       try {
-        const res = await api.get("/v1/Dashboard/activity");
+        const res = await api.get("/Dashboard/activity");
         console.log("Dashboard activity response:", res);
 
         const activities = res?.data?.recentActivities || [];

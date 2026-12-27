@@ -1,5 +1,7 @@
 // src/services/api.js
-const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || ""
+).replace(/\/+$/, "");
 
 /**
  * Universal API request wrapper
@@ -7,11 +9,21 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL;
  * @param {object} options - fetch options (method, body, headers, etc.)
  */
 export async function apiRequest(endpoint, options = {}) {
+  if (!BASE_URL) {
+    throw new Error("VITE_API_BASE_URL is not configured.");
+  }
+
   // 1. Retrieve stored auth token if user is signed in
   const token = localStorage.getItem("authToken");
 
   // 2. Normalize endpoint (ensure leading slash)
-  const normalizedEndpoint = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
+  let normalizedEndpoint = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
+
+  // The API version is already included in VITE_API_BASE_URL.
+  // Strip a repeated leading /v1 if a legacy call site still passes it.
+  if (/\/v1$/i.test(BASE_URL) && /^\/v1(?:\/|$)/i.test(normalizedEndpoint)) {
+    normalizedEndpoint = normalizedEndpoint.replace(/^\/v1/i, "") || "/";
+  }
 
   // 3. Set headers
   const isFormData = options.body instanceof FormData;
