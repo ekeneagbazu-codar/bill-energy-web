@@ -621,7 +621,7 @@ const Dashboard = () => {
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 my-0.5 leading-snug">
                   {loadingStats
-                    ? "₦0"
+                    ? "₦..."
                     : `₦${((stats?.thisMonthExpenses ?? 0) / 1000000).toFixed(1)}M`}
                 </h3>
                 <p
